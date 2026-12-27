@@ -7,6 +7,7 @@ Zero-install, client-side, single-player air combat and UCAV strike game built w
 1. Download and extract the ZIP archive (or clone the repo).
 2. Open the extracted folder.
 3. Right-click `gok-kalkan.html` -> **Open with** -> select your browser (**Brave**, Chrome, Edge, Firefox).
+# - ![Gök Kalkan Gameplay](tutorialgif.gif)
 
 ## Modes
 
@@ -29,4 +30,3 @@ Zero-install, client-side, single-player air combat and UCAV strike game built w
 
 - **Developer:** Echo Corporation — [Discord](https://discord.gg/7W8sJBkVnu) · [echocorporation.net](https://echocorporation.net)
 - **Contributor:** MayCode
-- ![Gök Kalkan Gameplay](tutorialgif.gif)
