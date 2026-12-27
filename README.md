@@ -1,10 +1,14 @@
 # Gök Kalkan
 
-Zero-install, client-side, single-player air combat and UCAV strike game built with HTML, CSS, and JavaScript by **Echo Corporation**. Runs directly from a local HTML file in the browser with no backend, build step, or client installation.
+Zero-install, client-side, single-player air combat and UCAV strike game built with HTML, CSS, and JavaScript by **Echo Corporation**.
 
-## Overview
+## Setup
 
-Gök Kalkan combines modern fighter concepts, unmanned aerial vehicles, and air defense threats across urban and surrounding maps. It is structured around two distinct single-player modes:
+1. Download and extract the ZIP archive (or clone the repo).
+2. Open the extracted folder.
+3. Right-click `gok-kalkan.html` -> **Open with** -> select your browser (**Brave**, Chrome, Edge, Firefox).
+
+## Modes
 
 - **Air Combat:** Runway takeoff, air-to-air engagements, target tracking, evasive maneuvers, and position-aware air defense systems.
 - **UAV / UCAV Strike:** Ingress to target zones, target designation, positioning, and munitions delivery without dogfighting or aircraft cannons.
@@ -17,12 +21,11 @@ Gök Kalkan combines modern fighter concepts, unmanned aerial vehicles, and air 
 
 ## Architecture
 
-- **Runtime:** Client-side only (single-player, no server required)
+- **Runtime:** Client-side only (single-player, no backend or install)
 - **Stack:** HTML, CSS, JavaScript
-- **Entrypoint:** Open the HTML file directly in a browser
 - **Tooling Note:** Parts of the coding workflow were assisted by **Mycode**, a cloud-based development environment leveraging Anthropic infrastructure.
 
-## Developer & Credits
+## Credits
 
 - **Developer:** Echo Corporation — [Discord](https://discord.gg/7W8sJBkVnu) · [echocorporation.net](https://echocorporation.net)
-- **Contributor:** MayCode (verify `Mycode` vs `MayCode` spelling before publishing)
+- **Contributor:** MayCode
