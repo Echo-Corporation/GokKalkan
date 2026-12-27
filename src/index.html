@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Gökkalkan</title>
+<style>
+  :root { --ink: #eef0e8; --dim: #b9c1bd; --line: rgba(238,240,232,.28); --red: #d3242f; }
+  * { box-sizing: border-box; }
+  [hidden] { display: none !important; }
+  html, body { margin: 0; height: 100%; overflow: hidden; background: #0d1518; color: var(--ink); font: 400 16px/1.45 Bahnschrift, "DIN Alternate", "Segoe UI", sans-serif; }
+  canvas { position: fixed; inset: 0; width: 100%; height: 100%; display: block; }
+  #hud { pointer-events: none; }
+  #load, #pause, #dead { position: fixed; inset: 0; display: grid; place-content: center; justify-items: start; gap: 14px; padding: 24px; }
+  #load { background: #0d1518; }
+  #pause, #dead { background: rgba(8,16,19,.62); }
+  h1 { margin: 0; font-size: clamp(40px, 6vw, 68px); line-height: 1; font-weight: 700; letter-spacing: -.01em; }
+  h2 { margin: 0; font-size: 34px; line-height: 1.1; font-weight: 600; }
+  p { margin: 0; }
+  #menu { position: fixed; inset: 0 auto 0 0; width: min(430px, 100%); padding: 34px 34px 28px; overflow-y: auto; background: linear-gradient(90deg, rgba(8,17,20,.86), rgba(8,17,20,.7) 72%, rgba(8,17,20,0)); display: flex; flex-direction: column; gap: 18px; }
+  #menu > header p { color: var(--dim); margin-top: 8px; }
+  fieldset { border: 0; padding: 0; margin: 0; min-width: 0; }
+  legend { padding: 0; margin-bottom: 6px; font-size: 14px; color: var(--dim); }
+  .row { display: flex; flex-wrap: wrap; gap: 6px 18px; }
+  .list { display: grid; grid-template-columns: 1fr 1fr; }
+  label { cursor: pointer; position: relative; }
+  label input { position: absolute; opacity: 0; inset: 0; margin: 0; cursor: pointer; }
+  .row span { display: block; padding: 5px 0; border-bottom: 2px solid transparent; color: var(--dim); }
+  .list span { display: block; font-size: 20px; line-height: 1.2; padding: 7px 0 7px 12px; border-left: 3px solid var(--line); color: var(--dim); }
+  label:hover span { color: var(--ink); }
+  input:checked + span { color: var(--ink); border-color: var(--red); }
+  input:focus-visible + span, button:focus-visible { outline: 2px solid var(--ink); outline-offset: 3px; }
+  dl { display: grid; grid-template-columns: 108px 1fr; gap: 5px 10px; margin: 10px 0; font-size: 14px; max-width: 320px; }
+  dt { color: var(--dim); } dd { margin: 0; align-self: center; height: 4px; background: var(--line); } dd i { display: block; height: 100%; background: var(--ink); }
+  .note { font-size: 14px; color: var(--dim); max-width: 330px; }
+  button { font: inherit; font-size: 19px; font-weight: 600; color: #fff; background: var(--red); border: 0; padding: 11px 26px; cursor: pointer; border-radius: 2px; }
+  button:hover { background: #e63641; }
+  button.ghost { background: transparent; box-shadow: inset 0 0 0 1px var(--line); } button.ghost:hover { background: rgba(238,240,232,.1); }
+  .act { display: flex; gap: 14px; align-items: center; flex-wrap: wrap; }
+  .keys { display: grid; grid-template-columns: auto 1fr; gap: 3px 16px; font-size: 14px; margin: 0; max-width: none; } .keys dd { height: auto; background: none; color: var(--ink); }
+  #menu { scrollbar-width: thin; scrollbar-color: var(--line) transparent; }
+  #menu > .act { order: 1; position: sticky; bottom: -28px; margin: 0 -34px -28px; padding: 12px 34px 18px; }
+  @media (max-height: 690px) { #menu > .act { background: rgba(10,20,23,.94); } }
+  @media (max-height: 860px) {
+    #menu { gap: 10px; padding-top: 20px; } #menu h1 { font-size: 44px; } #menu > header p { margin-top: 2px; }
+    .list span { font-size: 18px; padding-block: 5px; } dl:not(.keys) { margin: 5px 0; gap: 1px 10px; } legend { margin-bottom: 0; } .row span { padding: 2px 0; }
+  }
+  details summary { cursor: pointer; font-size: 14px; color: var(--dim); } details[open] summary { margin-bottom: 8px; }
+</style>
+</head>
+<body>
+<canvas id="game">Tarayıcın bu oyunu gösteremiyor.</canvas>
+<canvas id="hud" aria-hidden="true"></canvas>
+<main id="menu" hidden>
+  <header><h1>Gökkalkan</h1><p>Şehri düşman filosuna karşı savun.</p></header>
+  <fieldset><legend>Uçak</legend><div id="planes" class="list"></div></fieldset>
+  <section aria-live="polite"><strong id="pname" hidden></strong><p id="prole"></p><dl id="stats"></dl><p id="arms" class="note"></p></section>
+  <fieldset id="gorev" hidden><legend>Görev</legend><div id="modes" class="row"></div></fieldset>
+  <fieldset><legend>Zaman</legend><div id="times" class="row"></div></fieldset>
+  <fieldset><legend>Zorluk</legend><div id="levels" class="row"></div></fieldset>
+  <fieldset><legend>Görüntü kalitesi</legend><div id="quals" class="row"></div></fieldset>
+  <div class="act"><button id="go">Havalan</button><span id="best" class="note"></span></div>
+  <details><summary>Kontroller</summary>KEYS</details>
+</main>
+<section id="pause" hidden><h2>Duraklatıldı</h2>KEYS<div class="act"><button id="resume">Devam et</button><button id="quit" class="ghost">Menüye dön</button></div></section>
+<section id="dead" hidden><h2 id="deadwhy"></h2><p id="deadinfo"></p><div class="act"><button id="again">Yeniden havalan</button><button id="back" class="ghost">Menüye dön</button></div></section>
+<section id="load"><h1>Gökkalkan</h1><p role="status">Yükleniyor</p></section>
+<script>SCRIPT</script>
+</body>
+</html>
