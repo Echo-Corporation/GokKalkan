@@ -1,6 +1,6 @@
 # Gök Kalkan
 
-Gök Kalkan, EcHo Corporation tarafından geliştirilen, tamamen web tabanlı, istemci tarafında çalışan bir hava muharebe oyunudur. HTML, CSS ve JavaScript teknolojileri kullanılarak geliştirilen oyun, herhangi bir kurulum veya ek istemci gerektirmeden doğrudan HTML dosyası üzerinden çalıştırılabilir.
+Gök Kalkan, EcHo Corporation tarafından geliştirilen, tamamen web tabanlı, cleint-side tarafında çalışan bir hava muharebe oyunudur. HTML, CSS ve JavaScript teknolojileri kullanılarak geliştirilen oyun, herhangi bir kurulum veya ek istemci gerektirmeden doğrudan HTML dosyası üzerinden çalıştırılabilir.
 
 Oyunculara modern hava muharebesini farklı senaryolar ve görev türleri üzerinden deneyimleme imkânı sunan Gök Kalkanı, özellikle günümüzün savaş uçakları, insansız hava araçları ve hava savunma sistemlerinden esinlenen bir oyun yapısına sahiptir. Şehir ortamlarında geçen atmosferik haritaları, çeşitli hava araçları ve farklı oyun mekanikleriyle web tabanlı oyunların sınırlarını zorlamayı hedefler.
 
@@ -43,6 +43,8 @@ Geliştirme sürecinde kodlama çalışmalarının belirli bir bölümünde, Ant
 # Geliştirici
 
 Echo Corporation
+**https://discord.gg/7W8sJBkVnu**
+**echocorporation.net**
 
 # Katkıda Bulunan
 MayCode
