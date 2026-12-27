@@ -24,7 +24,7 @@ Zero-install, client-side, single-player air combat and UCAV strike game built w
 
 - **Runtime:** Client-side only (single-player, no backend or install)
 - **Stack:** HTML, CSS, JavaScript
-- **Tooling Note:** Parts of the coding workflow were assisted by **MayCode**, a cloud-based development environment leveraging Anthropic infrastructure.
+- **Tooling Note:** Parts of the coding workflow were assisted by **MayCode**
 
 ## Credits
 
