@@ -48,5 +48,3 @@ Echo Corporation
 
 # Katkıda Bulunan
 MayCode
-
-Gök Kalkan, Echo Corporation'ın bağımsız geliştirme projelerinden biridir. Proje, web teknolojileri kullanılarak erişilebilir, kapsamlı ve kendi içerisinde farklı oyun deneyimleri sunabilen bir hava muharebesi oyunu oluşturma hedefiyle geliştirilmiştir.
