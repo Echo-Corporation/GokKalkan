@@ -30,3 +30,4 @@ Zero-install, client-side, single-player air combat and UCAV strike game built w
 
 - **Developer:** Echo Corporation — [Discord](https://discord.gg/7W8sJBkVnu) · [echocorporation.net](https://echocorporation.net)
 - **Contributor:** MayCode
+ html5-game, javascript-game, browser-game, web-game, air-combat, ucav, turkish-game, gokkalkan, bayraktar, kaan.
